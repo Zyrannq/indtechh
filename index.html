@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndTech - Ultimate Gaming & Tech Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="cyber-grid"></div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo" onclick="showHome()" style="cursor: pointer;">
+                    <h2><i class="fas fa-bolt"></i> IND<span>TECH</span></h2>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Cari laptop, mouse, komponen PC...">
+                    <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <a href="#" id="loginBtn" class="login-btn" onclick="showLoginModal()"><i class="fas fa-user"></i> LOGIN</a>
+                    <a href="#" onclick="showCart()" class="cart-btn">
+                        <i class="fas fa-shopping-basket"></i>
+                        <span id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a href="#" class="nav-link active" id="navHome" onclick="showHome()">
+                    <i class="fas fa-home"></i> BERANDA
+                </a>
+                <a href="#" class="nav-link" data-category="laptop">
+                    <i class="fas fa-laptop-code"></i> LAPTOP
+                </a>
+                <a href="#" class="nav-link" data-category="mouse">
+                    <i class="fas fa-mouse"></i> MOUSE
+                </a>
+                <a href="#" class="nav-link" data-category="keyboard">
+                    <i class="fas fa-keyboard"></i> KEYBOARD
+                </a>
+                <a href="#" class="nav-link" data-category="pc">
+                    <i class="fas fa-cpu"></i> KOMPONEN PC
+                </a>
+                <a href="#" onclick="showAccount()" class="nav-link">
+                    <i class="fas fa-user-cog"></i> AKUN SAYA
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="cyber-badge">STORE STATUS: ONLINE</div>
+                <h1>GEAR GAMING & PC GENERASI TERBARU</h1>
+                <p>Tingkatkan performa setup Anda dengan hardware premium bergaransi resmi.</p>
+                <button class="cta-btn" onclick="scrollToContent()">MULAI BELANJA</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="container" id="mainContent" style="margin-top: 40px; margin-bottom: 60px;">
+        
+        <div id="homeView">
+            <div class="promo-banner">
+                <div class="promo-text">
+                    <h3><i class="fas fa-tags"></i> PROMO BULAN INI</h3>
+                    <p>Diskon hingga 15% untuk rakitan PC spek dewa dan free merchandise eksklusif!</p>
+                </div>
+            </div>
+
+            <section class="products-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-fire" style="color: #ff5500;"></i> PRODUK TERLARIS DI INDTECH</h2>
+                    <p>Produk paling banyak dicari dengan review bintang lima dari para gamers. (Klik produk untuk detail)</p>
+                </div>
+                <div class="products-grid" id="bestSellersGrid">
+                    </div>
+            </section>
+        </div>
+
+        <div id="categoryView" style="display: none;">
+            <h2 id="categoryTitle" class="category-heading">KATEGORI: LAPTOP</h2>
+            <div class="products-grid" id="productsGrid">
+                </div>
+        </div>
+
+    </main>
+
+    <div id="productDetailModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeModal('productDetailModal')">&times;</span>
+            <div class="detail-container">
+                <div class="detail-image-box">
+                    <img id="detailProductImage" src="" alt="Product Image">
+                </div>
+                <div class="detail-info-box">
+                    <span id="detailProductBadge" class="detail-badge">KATEGORI</span>
+                    <h2 id="detailProductName" class="detail-title">Nama Produk</h2>
+                    <div id="detailProductRating" class="product-rating">★★★★★</div>
+                    <div id="detailProductPrice" class="detail-price">Rp 0</div>
+                    
+                    <div class="detail-description">
+                        <h4><i class="fas fa-file-alt"></i> Keterangan & Spesifikasi:</h4>
+                        <p id="detailProductDesc">Deskripsi lengkap spesifikasi barang akan muncul di sini.</p>
+                    </div>
+                    
+                    <div id="detailActionBox">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="switchTab('login')">MASUK AKUN</button>
+                <button class="tab-btn" onclick="switchTab('register')">DAFTAR BARU</button>
+            </div>
+            <div id="loginTab" class="tab-content active">
+                <h3>FORM LOGIN</h3>
+                <form id="loginForm">
+                    <input type="email" placeholder="Email Anda" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit">MASUK</button>
+                </form>
+            </div>
+            <div id="registerTab" class="tab-content">
+                <h3>BUAT AKUN BARU</h3>
+                <form id="registerForm">
+                    <input type="text" placeholder="Nama Lengkap" required>
+                    <input type="email" placeholder="Alamat Email" required>
+                    <input type="password" placeholder="Password Baru" required>
+                    <input type="tel" placeholder="Nomor WhatsApp / HP" required>
+                    <button type="submit">DAFTAR SEKARANG</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeModal('cartModal')">&times;</span>
+            <h3><i class="fas fa-shopping-cart"></i> Keranjang Belanja Anda</h3>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <h4>Total Belanja: <span id="cartTotal">Rp 0</span></h4>
+                <button class="checkout-btn" onclick="showPaymentModal()">LANJUT KE CHECKOUT</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+            <h3><i class="fas fa-wallet"></i> Alamat & Metode Pembayaran</h3>
+            
+            <form id="paymentForm" onsubmit="event.preventDefault(); confirmPayment();">
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label class="cyber-label"><i class="fas fa-map-marked-alt"></i> Alamat Lengkap Pengiriman</label>
+                    <textarea id="shippingAddress" placeholder="Masukkan alamat lengkap (Nama Jalan, Nomor Rumah, RT/RW, Kecamatan, Kota, Kode Pos)" required></textarea>
+                </div>
+
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label class="cyber-label"><i class="fas fa-credit-card"></i> Pilih Metode Pembayaran</label>
+                    <div class="payment-methods">
+                        <label><input type="radio" name="payment" value="transfer" checked onchange="togglePaymentInputs('none')"> <i class="fas fa-university"></i> Transfer Bank Resmi</label>
+                        <label><input type="radio" name="payment" value="card" onchange="togglePaymentInputs('card')"> <i class="fas fa-microchip"></i> Kartu ATM / Debit / Kredit</label>
+                        <label><input type="radio" name="payment" value="ewallet" onchange="togglePaymentInputs('ewallet')"> <i class="fas fa-wallet"></i> E-Wallet (Dana/OVO/GoPay)</label>
+                    </div>
+                </div>
+
+                <div id="cardFormInput" class="card-input-cyber" style="display: none;">
+                    <label class="cyber-label" style="color: var(--neon-purple);"><i class="fas fa-id-card"></i> Informasi Kartu Anda</label>
+                    <input type="text" id="cardNumber" placeholder="16 Digit Nomor Kartu" maxlength="16" pattern="\d{16}">
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="text" id="cardExpiry" placeholder="Masa Berlaku (MM/YY)" maxlength="5">
+                        <input type="password" id="cardCvv" placeholder="Kode CVV (3 Angka)" maxlength="3" pattern="\d{3}">
+                    </div>
+                </div>
+
+                <div id="ewalletFormInput" class="card-input-cyber" style="display: none; border-color: var(--neon-cyan);">
+                    <label class="cyber-label" style="color: var(--neon-cyan);"><i class="fas fa-mobile-alt"></i> Akun E-Wallet</label>
+                    <input type="tel" id="ewalletPhone" placeholder="Masukkan Nomor HP E-Wallet" maxlength="15" pattern="\d*">
+                </div>
+
+                <button type="submit" class="confirm-btn">PROSES SEKARANG</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('accountModal')">&times;</span>
+            <h3><i class="fas fa-user-circle"></i> Profil Pengguna</h3>
+            <div id="accountInfo">
+                <p>Silakan login terlebih dahulu untuk melihat informasi akun Anda.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
